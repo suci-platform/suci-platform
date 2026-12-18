@@ -9,3 +9,4 @@ repositories:
   - { name: suci-ui, version: "0.1.0.dev0", kind: python, what: "FastAPI back-end-for-frontend, Rachana Sutras, Drishti Elements" }
   - { name: suci-ml, version: "0.1.0.dev0", kind: python, what: "Stateless model workers over gRPC" }
   - { name: suci-packs, version: "0.1.0.dev0", kind: python, what: "Regulatory Readiness Packs (EU, US, Canada)" }
+  - { name: suci-testdata, version: "0.1.0.dev0", kind: python, what: "Test ontology (ERM), Bank of Example, golden scenarios, sources, scale generator" }

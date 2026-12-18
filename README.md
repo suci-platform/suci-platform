@@ -32,6 +32,7 @@ regulator years later. Sūci is built to meet or exceed EU, US and Canadian bank
 | [suci-ui](https://github.com/suci-platform/suci-ui) | FastAPI back-end-for-frontend, Rachana Sutras, Drishti Elements | Python | 0.1.0.dev0 | skeleton |
 | [suci-ml](https://github.com/suci-platform/suci-ml) | Stateless model workers over gRPC | Python | 0.1.0.dev0 | skeleton |
 | [suci-packs](https://github.com/suci-platform/suci-packs) | Regulatory Readiness Packs (EU, US, Canada) | YAML + Python | 0.1.0.dev0 | skeleton |
+| [suci-testdata](https://github.com/suci-platform/suci-testdata) | Test ontology (with ERM), Bank of Example, golden scenarios, sources, scale generator | Python | 0.1.0.dev0 | new |
 
 `platform.yaml` lists them in build order.
 

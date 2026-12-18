@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PARENT = HERE.parent
 JAVA = ["suci-tools", "suci-lake", "suci-server"]          # install order
-PYTHON = ["suci-ui", "suci-ml", "suci-packs"]
+PYTHON = ["suci-ui", "suci-ml", "suci-packs", "suci-testdata"]
 
 
 def run(cmd, cwd):
