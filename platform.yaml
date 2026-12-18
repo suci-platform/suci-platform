@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Platform. Proprietary: see LICENSE.
+# The repositories of the Sūci platform, in build order. build_all.py and clone_all.sh read this file.
+org: suci-platform
+repositories:
+  - { name: suci-docs, version: "—", kind: docs, what: "Product document, sprint plan, figures, logo" }
+  - { name: suci-tools, version: "0.1.0", kind: java, what: "Shared, domain-free Java utilities" }
+  - { name: suci-lake, version: "0.1.0", kind: java, what: "Immutable open lakehouse library (Delta, Iceberg, files)" }
+  - { name: suci-server, version: "0.1.0-SNAPSHOT", kind: java, what: "The back end: directory, ingestion, query, graph, trust, records, MCP" }
+  - { name: suci-ui, version: "0.1.0.dev0", kind: python, what: "FastAPI back-end-for-frontend, Rachana Sutras, Drishti Elements" }
+  - { name: suci-ml, version: "0.1.0.dev0", kind: python, what: "Stateless model workers over gRPC" }
+  - { name: suci-packs, version: "0.1.0.dev0", kind: python, what: "Regulatory Readiness Packs (EU, US, Canada)" }
