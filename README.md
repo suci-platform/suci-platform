@@ -47,6 +47,9 @@ Drishti Rachana and Drishti Elements, from their release tags, for its look and 
 
 ## Clone and build
 
+**Java builds use Maven only** (ADR-017). Each Java repository has `java/pom.xml` and the Maven wrapper `java/mvnw` (Maven 3.9.12).
+No Gradle, Ant or Bazel.
+
 ```bash
 git clone https://github.com/suci-platform/suci-platform.git
 suci-platform/clone_all.sh                 # clones the other repositories beside it
