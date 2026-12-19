@@ -30,3 +30,10 @@ What it shows:
 - **Failover:** the console balances requests across the live nodes, skips a dead one at once and refreshes its map when any answer
   carries a newer `Suci-Cluster-Epoch`; the top bar names the node that answered and how many are live.
 - **One of everything that must be unique:** the development administrator is created once, however many nodes start together.
+
+### Keys
+
+The three servers share a `keys` volume (`/var/lib/suci/keys`): the development master key of the `dev-local` key ring, which every node
+needs to open what another sealed, and each node's own signing key (`signing-suci-1.key`...). `./kit.sh reset` removes it with the rest.
+A real installation keeps master keys in the bank's KMS or HSM.
+

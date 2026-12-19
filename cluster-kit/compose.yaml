@@ -10,6 +10,7 @@ x-server: &server
   volumes:
     - ./settings:/etc/suci:ro                # kit.ini and secrets.ini, read as any install reads its settings files
     - lake:/var/lib/suci/lake                # one lake, shared by every node
+    - keys:/var/lib/suci/keys                # development keys: the LOCAL master key every node must share, and each node's signing key
   environment: &server-env
     SUCI_SETTINGS_FILES: /etc/suci/kit.ini,/etc/suci/secrets.ini
     JAVA_OPTS: -Xmx512m
@@ -48,3 +49,4 @@ services:
 volumes:
   catalog:
   lake:
+  keys:
