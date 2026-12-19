@@ -57,6 +57,11 @@ suci-platform/clone_all.sh                 # clones the other repositories besid
 python3 suci-platform/build_all.py         # Tools -> Lake -> Server (JDK 25), then the Python repositories (uv)
 ```
 
+## The 3-node cluster kit
+
+`cluster-kit/kit.sh up` starts three Sūci Servers on one PostgreSQL and one lake, and a console that knows all three, on one machine
+([cluster-kit/README.md](cluster-kit/README.md)). Stop a node and watch the console carry on.
+
 ## Tools
 
 | Script | Purpose |

@@ -1,0 +1,50 @@
+# Copyright (c) 2026 Ashutosh Sinha. All rights reserved. Sūci Platform. Proprietary: see LICENSE.
+# The 3-node cluster kit (F-OPS-04, ADR-022): three Sūci Servers on one PostgreSQL and one lake, and a console that knows all three.
+# For development and demonstrations on one machine; not a production deployment. Use ./kit.sh (it builds the jar first).
+name: suci-kit
+
+x-server: &server
+  image: suci-server:kit
+  build: { context: ../../suci-server }
+  depends_on: { postgres: { condition: service_healthy } }
+  volumes:
+    - ./settings:/etc/suci:ro                # kit.ini and secrets.ini, read as any install reads its settings files
+    - lake:/var/lib/suci/lake                # one lake, shared by every node
+  environment: &server-env
+    SUCI_SETTINGS_FILES: /etc/suci/kit.ini,/etc/suci/secrets.ini
+    JAVA_OPTS: -Xmx512m
+  restart: "no"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment: { POSTGRES_DB: suci, POSTGRES_USER: suci, POSTGRES_PASSWORD: kit-db-password-not-for-production }
+    volumes:
+      - ../../suci-server/db/suci-schema.sql:/docker-entrypoint-initdb.d/10-suci-schema.sql:ro   # the one schema file (ADR-019)
+      - catalog:/var/lib/postgresql/data
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U suci -d suci"], interval: 2s, timeout: 3s, retries: 30 }
+
+  suci-1:
+    <<: *server
+    environment: { <<: *server-env, SUCI_NODE_ID: suci-1, SUCI_NODE_ADDRESS: "http://suci-1:19490" }
+    ports: ["19491:19490"]
+  suci-2:
+    <<: *server
+    environment: { <<: *server-env, SUCI_NODE_ID: suci-2, SUCI_NODE_ADDRESS: "http://suci-2:19490" }
+    ports: ["19492:19490"]
+  suci-3:
+    <<: *server
+    environment: { <<: *server-env, SUCI_NODE_ID: suci-3, SUCI_NODE_ADDRESS: "http://suci-3:19490" }
+    ports: ["19493:19490"]
+
+  console:
+    image: suci-ui:kit
+    build: { context: ../../suci-ui }
+    command: ["--settings", "/etc/suci/kit.ini,/etc/suci/secrets.ini"]   # the console.* keys of the same files
+    volumes: ["./settings:/etc/suci:ro"]
+    depends_on: [suci-1, suci-2, suci-3]
+    ports: ["19480:19480"]
+
+volumes:
+  catalog:
+  lake:
