@@ -14,7 +14,7 @@ Needs Docker with Compose, JDK 25, and the repositories cloned beside `suci-plat
 ./kit.sh down        # stop (keeps the database and lake);  ./kit.sh reset  also removes them
 ```
 
-Sign in as **`suchi-dev-admin`** / **`suchi-dev-admin123`**: the first node to start creates it, once (development profile).
+Sign in as **`suci-dev-admin`** / **`suci-dev-admin123`**: the first node to start creates it, once (development profile).
 
 | Service | Address on this machine | Inside the kit |
 |---|---|---|

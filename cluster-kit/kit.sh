@@ -15,7 +15,7 @@ case "${1:-}" in
     echo "waiting for the cluster..."
     for _ in $(seq 1 90); do curl -sf http://localhost:19480/health >/dev/null && curl -sf http://localhost:19491/api/v1/health/ready >/dev/null && break; sleep 2; done
     "$0" status
-    echo; echo "Console: http://localhost:19480  (suchi-dev-admin / suchi-dev-admin123)";;
+    echo; echo "Console: http://localhost:19480  (suci-dev-admin / suci-dev-admin123)";;
   status)
     for n in 1 2 3; do
       printf 'suci-%s (localhost:1949%s): ' "$n" "$n"
