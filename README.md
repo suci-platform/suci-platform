@@ -26,8 +26,8 @@ regulator years later. Sūci is built to meet or exceed EU, US and Canadian bank
 | Repository | What | Language | Version | State |
 |---|---|---|---|---|
 | [suci-docs](https://github.com/suci-platform/suci-docs) | Product document, sprint plan, figures, logo | Markdown | — | — |
-| [suci-tools](https://github.com/suci-platform/suci-tools) | Shared, domain-free Java utilities | Java 25 | 0.1.0 | seeded from Drishti Tools 1.1.0 |
-| [suci-lake](https://github.com/suci-platform/suci-lake) | Immutable open lakehouse library (Delta, Iceberg, files) | Java 25 + Python | 0.1.0 | seeded from Drishti Lake 0.9.4 |
+| [suci-tools](https://github.com/suci-platform/suci-tools) | Shared, domain-free Java utilities | Java 25 | 0.2.0 | ported from Drishti Tools 1.3.0 (seeded from 1.1.0) |
+| [suci-lake](https://github.com/suci-platform/suci-lake) | Immutable open lakehouse library (Delta, Iceberg, files, PostgreSQL, Aerospike) | Java 25 + Python | 0.2.0 | ported from Drishti Lake 0.10.0 (seeded from 0.9.4) |
 | [suci-server](https://github.com/suci-platform/suci-server) | The back end: directory, ingestion, query, graph, trust, records, MCP | Java 25 | 0.1.0-SNAPSHOT | skeleton |
 | [suci-ui](https://github.com/suci-platform/suci-ui) | FastAPI back-end-for-frontend, Rachana Sutras, Drishti Elements | Python | 0.1.0.dev0 | skeleton |
 | [suci-ml](https://github.com/suci-platform/suci-ml) | Stateless model workers over gRPC | Python | 0.1.0.dev0 | skeleton |
@@ -40,7 +40,7 @@ regulator years later. Sūci is built to meet or exceed EU, US and Canadian bank
 
 | Sūci Server | Sūci Lake | Sūci Tools | JDK | Python | Drishti Rachana (UI) |
 |---|---|---|---|---|---|
-| 0.1.0-SNAPSHOT | 0.1.0 | 0.1.0 | 25 | 3.12+ | v1.6.1 |
+| 0.1.0-SNAPSHOT | 0.2.0 | 0.2.0 | 25 | 3.12+ | v1.6.1 |
 
 The Java products build against each other's **release tags**, never a branch: **Sūci Tools → Sūci Lake → Sūci Server**. Sūci has its own
 lake and its own tools library, so no Drishti artifact is on any Sūci class path; the server's build enforces this. The UI *uses*

@@ -3,8 +3,8 @@
 org: suci-platform
 repositories:
   - { name: suci-docs, version: "—", kind: docs, what: "Product document, sprint plan, figures, logo" }
-  - { name: suci-tools, version: "0.1.0", kind: java, what: "Shared, domain-free Java utilities" }
-  - { name: suci-lake, version: "0.1.0", kind: java, what: "Immutable open lakehouse library (Delta, Iceberg, files)" }
+  - { name: suci-tools, version: "0.2.0", kind: java, what: "Shared, domain-free Java utilities" }
+  - { name: suci-lake, version: "0.2.0", kind: java, what: "Immutable open lakehouse library (Delta, Iceberg, files, PostgreSQL, Aerospike)" }
   - { name: suci-server, version: "0.1.0-SNAPSHOT", kind: java, what: "The back end: directory, ingestion, query, graph, trust, records, MCP" }
   - { name: suci-ui, version: "0.1.0.dev0", kind: python, what: "FastAPI back-end-for-frontend, Rachana Sutras, Drishti Elements" }
   - { name: suci-ml, version: "0.1.0.dev0", kind: python, what: "Stateless model workers over gRPC" }
