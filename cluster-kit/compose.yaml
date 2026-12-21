@@ -18,7 +18,8 @@ x-server: &server
 
 services:
   postgres:
-    image: pgvector/pgvector:pg17
+    image: suci-platform/postgres:17        # PostgreSQL 17, pgvector and pg_textsearch, pinned
+    build: { context: ../postgres }
     environment: { POSTGRES_DB: suci, POSTGRES_USER: suci, POSTGRES_PASSWORD: kit-db-password-not-for-production }
     volumes:
       - ../../suci-server/db/suci-schema.sql:/docker-entrypoint-initdb.d/10-suci-schema.sql:ro   # the one schema file (ADR-019)
